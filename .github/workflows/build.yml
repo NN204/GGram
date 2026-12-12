@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q GGram.zip
+      - name: Add Firebase config
+        run: if [ -f google-services.json ]; then cp google-services.json GGram/app/google-services.json; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
